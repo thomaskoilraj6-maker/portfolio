@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J.THOMAS | Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>J.THOMAS</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+ 
+  <section id="top" class="hero">
+    <h2>Hi, I'm J.THOMAS</h2>
+    <p>Front-End Developer | Designer | Creator</p>
+  </section>
+ 
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>
+      I'm J.THOMAS, a passionate front-end developer who loves creating sleek, responsive, and user-friendly web experiences. My work combines creativity with technical precision to craft digital products that are both functional and beautiful.
+    </p>
+  </section>
+ 
+  <section id="projects" class="projects">
+    <h2>Projects</h2>
+    <div class="project-grid">
+      <div class="project">
+        <h3>Portfolio Website</h3>
+        <p>A personal portfolio site built with HTML, CSS, and JavaScript to showcase my skills and projects.</p>
+      </div>
+      <div class="project">
+        <h3>Weather App</h3>
+        <p>A simple weather forecast app using OpenWeather API and dynamic UI design.</p>
+      </div>
+      <div class="project">
+        <h3>Task Manager</h3>
+        <p>A clean and modern to-do list app with local storage and interactive UI.</p>
+      </div>
+    </div>
+  </section>
+ 
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <form id="portfolioContactForm">
+      <!-- IMPORTANT: Ungal email-ukku vantha Web3Forms Access Key-a inga paste pannunga -->
+      <input type="hidden" name="access_key" value="768332e8-9919-44f1-94c4-9af9025e79cb" />
+      <input type="hidden" name="subject" value="New Message from Portfolio Website" />
+      <input type="hidden" name="from_name" value="J.THOMAS Portfolio" />
+      
+      <input type="text" id="name" name="name" placeholder="Your Name" required />
+      <input type="email" id="email" name="email" placeholder="Your Email" required />
+      <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+      
+      <button type="submit" id="submitBtn">Send Message</button>
+    </form>
+  </section>
+ 
+  <footer>
+    <p>© 2025 J.THOMAS. All rights reserved.</p>
+  </footer>
+ 
+  <nav class="tabbar">
+    <a href="#top" class="tab-item" data-tooltip="Home">
+      <span class="tab-icon">🏠</span>
+      <span class="tab-label">Home</span>
+    </a>
+    <a href="#about" class="tab-item" data-tooltip="About">
+      <span class="tab-icon">👤</span>
+      <span class="tab-label">About</span>
+    </a>
+    <a href="#projects" class="tab-item" data-tooltip="Projects">
+      <span class="tab-icon">💼</span>
+      <span class="tab-label">Projects</span>
+    </a>
+    <a href="#contact" class="tab-item" data-tooltip="Contact">
+      <span class="tab-icon">✉️</span>
+      <span class="tab-label">Contact</span>
+    </a>
+  </nav>
+ 
+  <script src="js/script.js"></script>
+  <script>
+    const portfolioForm = document.getElementById("portfolioContactForm");
+    const submitBtn = document.getElementById("submitBtn");
+
+    portfolioForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const formData = new FormData(portfolioForm);
+      const accessKey = formData.get("access_key");
+
+      if (!accessKey || accessKey === "YOUR_ACCESS_KEY_HERE") {
+        alert("Please paste your Web3Forms Access Key in index.html first!");
+        return;
+      }
+
+      submitBtn.textContent = "Sending...";
+      submitBtn.disabled = true;
+
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: formData
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          alert("Message sent! Check your email inbox.");
+          portfolioForm.reset();
+        } else {
+          alert("Failed to send: " + result.message);
+        }
+      } catch (error) {
+        alert("Network error. Please check your internet connection and try again.");
+      } finally {
+        submitBtn.textContent = "Send Message";
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
